@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Dental Lab | Digital Rx &amp; Case Queue Portal</title>
+  <meta name="description" content="Digital lab prescription, Australian FDI 32-tooth selector, Full-Arch AOX intake, and scanner-to-bench queue workspace for Premium Dental Lab, Ripley QLD.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rail-bg: #141619;
+      --rail-surface: #1D2127;
+      --rail-border: #2C313A;
+      --rail-ink: #F8FAFC;
+      --rail-muted: #B4BCC9;
+      --rail-gold: #E5B94C;
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-alt: #F1F4F8;
+      --border: #D9DFE7;
+      --border-strong: #B6C0CE;
+      --ink: #111827;
+      --muted: #475569;
+      --cta-bg: #141619;
+      --cta-ink: #FFFFFF;
+      --gold-ink: #78530A;
+      --gold-bg: #FEF9E7;
+      --gold-border: #E8CF84;
+      --danger-ink: #991B1B;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --ok-ink: #166534;
+      --ok-bg: #F0FDF4;
+      --ok-border: #BBF7D0;
+      --info-ink: #1E40AF;
+      --info-bg: #EFF6FF;
+      --info-border: #BFDBFE;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a[href], select, summary, input[type="checkbox"], label[for], .chip-btn, .fdi-btn, .row-btn {
+      cursor: pointer;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #0F172A;
+      outline-offset: 2px;
+    }
+
+    .rail button:focus-visible, .rail a:focus-visible {
+      outline: 2px solid var(--rail-gold);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 236px minmax(0, 1fr) 332px;
+      min-height: 100vh;
+    }
+
+    /* Left Obsidian Rail */
+    .rail {
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      border-right: 1px solid var(--rail-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 16px 14px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rail-border);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1.5px solid var(--rail-gold);
+      background: var(--rail-surface);
+      color: var(--rail-gold);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--rail-ink);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--rail-muted);
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      background: transparent;
+      color: var(--rail-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .nav-btn:hover {
+      background: var(--rail-surface);
+      color: var(--rail-ink);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--rail-surface);
+      color: var(--rail-ink);
+      border-color: var(--rail-border);
+      border-left: 3px solid var(--rail-gold);
+    }
+
+    .nav-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #282E38;
+      color: var(--rail-ink);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .nav-btn[aria-current="page"] .nav-tag {
+      background: var(--rail-gold);
+      color: #111827;
+    }
+
+    .rail-foot {
+      border-top: 1px solid var(--rail-border);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--rail-muted);
+    }
+
+    .rail-note {
+      background: var(--rail-surface);
+      border: 1px solid var(--rail-border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      line-height: 1.38;
+    }
+
+    .rail-note strong {
+      color: var(--rail-ink);
+      display: block;
+      margin-bottom: 3px;
+      font-size: 12px;
+    }
+
+    .rail-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rail-link {
+      color: var(--rail-gold);
+      text-decoration: none;
+      font-weight: 600;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .rail-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Center Workspace */
+    .workspace {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .topbar-left h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .topbar-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      border-color: var(--cta-bg);
+    }
+
+    .btn-primary:hover {
+      background: #272B33;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .panel-area {
+      padding: 18px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .view[hidden] {
+      display: none !important;
+    }
+
+    /* Queue Controls & Hairline Table */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .textarea-control {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .search-input-wrap {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .queue-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .queue-head {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .row-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      border-left: 3px solid transparent;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 144px minmax(0, 1.3fr) minmax(0, 1.1fr) 150px;
+      gap: 10px;
+      align-items: center;
+      min-height: 60px;
+    }
+
+    .row-btn:last-child {
+      border-bottom: 0;
+    }
+
+    .row-btn:hover {
+      background: #F8FAFC;
+    }
+
+    .row-btn[aria-selected="true"] {
+      background: #FEF9E7;
+      border-left-color: var(--gold-ink);
+    }
+
+    .row-rx {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .row-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }
+
+    .row-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-border); }
+    .badge-warn { background: var(--danger-bg); color: var(--danger-ink); border-color: var(--danger-border); }
+    .badge-gold { background: var(--gold-bg); color: var(--gold-ink); border-color: var(--gold-border); }
+    .badge-info { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-border); }
+    .badge-neutral { background: var(--surface-alt); color: var(--muted); border-color: var(--border); }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+
+    /* Form Sections */
+    .form-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sec-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .field label, .field-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 8px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .chip-btn:disabled {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-color: var(--border);
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Australian FDI 32-Tooth Chart */
+    .fdi-wrap {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-alt);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fdi-arch-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fdi-arch {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(44px, 1fr)) 10px repeat(8, minmax(44px, 1fr));
+      gap: 3px;
+      align-items: center;
+    }
+
+    .fdi-midline {
+      width: 2px;
+      height: 36px;
+      background: var(--border-strong);
+      justify-self: center;
+    }
+
+    .fdi-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 4px 2px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+
+    .fdi-btn span.zone-mark {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .fdi-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .fdi-btn[aria-pressed="true"] {
+      background: var(--gold-bg);
+      color: var(--gold-ink);
+      border: 2px solid var(--gold-ink);
+    }
+
+    .fdi-btn[aria-pressed="true"] span.zone-mark {
+      color: var(--gold-ink);
+    }
+
+    /* Alert Banners */
+    .banner {
+      padding: 11px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .banner-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-ink);
+    }
+
+    .banner-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .banner-gold {
+      background: var(--gold-bg);
+      border-color: var(--gold-border);
+      color: var(--gold-ink);
+    }
+
+    .banner-info {
+      background: var(--info-bg);
+      border-color: var(--info-border);
+      color: var(--info-ink);
+    }
+
+    .shade-panel {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .consent-btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .consent-btn[aria-checked="true"] {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-ink);
+    }
+
+    .check-box-vis {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      color: #FFFFFF;
+    }
+
+    .consent-btn[aria-checked="true"] .check-box-vis {
+      background: var(--ok-ink);
+      border-color: var(--ok-ink);
+    }
+
+    /* Right Live Lab Ticket Inspector */
+    .inspector {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .insp-head {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .insp-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .insp-id {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .stage-pip {
+      height: 7px;
+      border-radius: 3px;
+      background: var(--border);
+    }
+
+    .stage-pip.done {
+      background: var(--ok-ink);
+    }
+
+    .stage-pip.curr {
+      background: var(--gold-ink);
+    }
+
+    .kv-list {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .kv-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .kv-item:last-child {
+      border-bottom: 0;
+    }
+
+    .kv-key {
+      color: var(--muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    .insp-block-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .json-pre {
+      margin: 0;
+      background: #141619;
+      color: #E2E8F0;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      max-height: 180px;
+    }
+
+    .insp-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .insp-actions .btn {
+      width: 100%;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1220px) {
+      .app-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .rail {
+        border-right: 0;
+        border-bottom: 1px solid var(--rail-border);
+        padding: 14px 16px;
+        gap: 12px;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 10px;
+      }
+
+      .nav-btn {
+        width: auto;
+        flex: 1 1 200px;
+        border-left: 1px solid var(--rail-border);
+      }
+
+      .nav-btn[aria-current="page"] {
+        border-left: 3px solid var(--rail-gold);
+      }
+
+      .inspector {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .fdi-arch {
+        grid-template-columns: repeat(8, minmax(44px, 1fr));
+        gap: 6px;
+      }
+
+      .fdi-midline {
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 2px;
+        margin: 2px 0;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .row-btn {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+      }
+
+      .grid-2, .grid-3, .shade-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar, .panel-area, .inspector {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+
+      .fdi-arch {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .chip-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="rail">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">PDL</div>
+          <div>
+            <div class="brand-name">Premium Dental Lab</div>
+            <div class="brand-sub">Ripley, QLD 4306 | (07) 3505 3980</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary lab workspaces">
+          <button type="button" class="nav-btn" data-view="ops" aria-current="page">
+            <span>Lab Case Queue</span>
+            <span class="nav-tag" id="queueCountTag">6</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="cb-rx">
+            <span>Crown &amp; Bridge Rx</span>
+            <span class="nav-tag">cases@</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="implant-rx">
+            <span>Surgical Guide &amp; AOX</span>
+            <span class="nav-tag">implants@</span>
+          </button>
+        </nav>
+      </div>
+
+      <footer class="rail-foot">
+        <div class="rail-note">
+          <strong>Sample Case Queue</strong>
+          Pre-loaded Queensland clinic sample cases to demonstrate triage, SLA checks, and digital Rx routing (replaces 17 static 2021-2025 PDFs).
+        </div>
+        <div class="rail-note">
+          <strong>Scanner Portals Supported</strong>
+          Dentsply Sirona Connect, 3Shape Communicate, iTero, Medit Link, Direct STL.
+        </div>
+        <div class="rail-links">
+          <a class="rail-link" href="./demo-video.html">Watch 90s Walkthrough Video</a>
+          <a class="rail-link" href="https://www.premiumdentallab.com.au/" target="_blank" rel="noopener noreferrer">Official Site (premiumdentallab.com.au)</a>
+        </div>
+      </footer>
+    </aside>
+
+    <main class="workspace" id="mainWorkspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">Lab Case Queue</h1>
+          <p class="topbar-sub" id="pageSub">Replaces static Oct 2025 Crown &amp; Bridge and Jun 2024 Surgical/AOX PDFs with live clinical routing.</p>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" class="btn" id="exportCsvBtn">Export Queue CSV</button>
+          <button type="button" class="btn btn-primary" id="quickNewCbBtn">+ New Crown &amp; Bridge Rx</button>
+        </div>
+      </header>
+
+      <div class="panel-area">
+        <div id="globalStatusBanner" class="banner banner-ok" role="status" aria-live="polite" hidden></div>
+
+        <!-- VIEW 1: LAB CASE QUEUE -->
+        <section id="view-ops" class="view" aria-labelledby="pageTitle">
+          <div class="toolbar">
+            <div class="search-row">
+              <div class="search-input-wrap">
+                <label for="queueSearch" class="sr-only">Search Rx number, Patient ID, clinician, practice, or scanner</label>
+                <input id="queueSearch" class="input-control" type="search" placeholder="Search Rx#, Patient ID, clinician, practice, or scanner...">
+              </div>
+              <button type="button" class="btn" id="clearSearchBtn">Reset Filters</button>
+            </div>
+            <div class="filter-strip" role="group" aria-label="Filter cases by scope or priority">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Cases</button>
+              <button type="button" class="filter-btn" data-filter="cb" aria-pressed="false">Crown &amp; Bridge (cases@)</button>
+              <button type="button" class="filter-btn" data-filter="implant" aria-pressed="false">Surgical &amp; AOX (implants@)</button>
+              <button type="button" class="filter-btn" data-filter="rush" aria-pressed="false">Rush / Action Needed</button>
+            </div>
+          </div>
+
+          <div class="queue-box">
+            <div class="queue-head">
+              <span>Incoming Clinical Cases (<span id="visibleCount">6</span>)</span>
+              <span>Select row for Live Ticket Inspector</span>
+            </div>
+            <div class="queue-list" id="queueList" role="listbox" aria-label="Incoming dental lab cases"></div>
+            <div class="empty-state" id="queueEmpty" hidden>
+              <p><strong>No matching cases in queue.</strong> Clear your search query or switch back to All Cases to view active lab work.</p>
+              <button type="button" class="btn btn-primary" id="emptyResetBtn">Reset Filters</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CROWN & BRIDGE DIGITAL RX -->
+        <section id="view-cb-rx" class="view" hidden aria-label="Crown and Bridge Digital Prescription Form">
+          <div id="cbValidationAlert" class="banner banner-danger" role="alert" hidden></div>
+          <div id="cbSlaAlert" class="banner banner-gold" role="status" hidden></div>
+
+          <form id="cbForm" novalidate>
+            <div class="form-section">
+              <div class="sec-head">
+                <h2>1. Clinician Account &amp; Case Timing</h2>
+                <span class="sec-meta">Routes to cases@premiumdentallab.com.au | Standard SLA: 10 working days in-lab</span>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="cbDentist">Dentist Name *</label>
+                  <input id="cbDentist" class="input-control" type="text" value="Dr Rand Hawa" required>
+                </div>
+                <div class="field">
+                  <label for="cbPractice">Practice Name *</label>
+                  <input id="cbPractice" class="input-control" type="text" value="Ripley Dental Surgery" required>
+                </div>
+                <div class="field">
+                  <label for="cbAccount">PDL Account Number</label>
+                  <input id="cbAccount" class="input-control mono" type="text" value="PDL-QLD-104">
+                </div>
+                <div class="field">
+                  <label for="cbPatient">Patient ID (with consent) *</label>
+                  <input id="cbPatient" class="input-control mono" type="text" placeholder="e.g. PT-8842">
+                </div>
+                <div class="field">
+                  <label for="cbSentDate">Case Sent Date</label>
+                  <input id="cbSentDate" class="input-control mono" type="date">
+                </div>
+                <div class="field">
+                  <label for="cbDueDate">Work Required By (AM/PM)</label>
+                  <input id="cbDueDate" class="input-control mono" type="date">
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <span class="field-label">Case Status</span>
+                  <div class="filter-strip" role="group" aria-label="Case status">
+                    <button type="button" class="chip-btn" data-cb-status="New Case" aria-pressed="true">New Case</button>
+                    <button type="button" class="chip-btn" data-cb-status="Continuation" aria-pressed="false">Continuation</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="cbDueSession">Required Session</label>
+                  <select id="cbDueSession" class="select-control">
+                    <option value="AM">Morning Clinic (AM)</option>
+                    <option value="PM">Afternoon Clinic (PM)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-top:16px;">
+              <div class="sec-head">
+                <h2>2. Australian FDI Tooth Chart (Select Treated Teeth) *</h2>
+                <span class="sec-meta mono" id="fdiSelectionSummary">No teeth selected yet</span>
+              </div>
+              <div class="fdi-wrap">
+                <div class="fdi-arch-label">
+                  <span>Upper Right (Q1)</span>
+                  <span>Upper Left (Q2)</span>
+                </div>
+                <div class="fdi-arch" id="fdiUpperRow" role="group" aria-label="Upper arch FDI teeth 18 to 28"></div>
+                <div class="fdi-arch-label">
+                  <span>Lower Right (Q4)</span>
+                  <span>Lower Left (Q3)</span>
+                </div>
+                <div class="fdi-arch" id="fdiLowerRow" role="group" aria-label="Lower arch FDI teeth 48 to 38"></div>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-top:16px;">
+              <div class="sec-head">
+                <h2>3. Restoration Type, Base Material &amp; Surface Finish</h2>
+                <span class="sec-meta">Enforces clinical anterior vs posterior material guardrails</span>
+              </div>
+              <div class="field">
+                <span class="field-label">Select Restoration Type (Select all that apply)</span>
+                <div class="chip-grid" id="restorationChips" role="group" aria-label="Restoration types"></div>
+              </div>
+
+              <div id="zirconiaGuardrail" class="banner banner-danger" role="alert" hidden>
+                <strong>Clinical Guardrail Triggered:</strong> High Strength Zirconia is not suitable for anterior teeth and supports Stain and Glaze finish only. Switch Base Material to Multilayer Zirconia (High Translucency) or Milled/Pressed Emax for anterior aesthetics, or limit to posterior Stain and Glaze.
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="cbMaterial">Base Material</label>
+                  <select id="cbMaterial" class="select-control">
+                    <option value="Multilayer Zirconia (High Translucency)">Multilayer Zirconia (High Translucency)</option>
+                    <option value="High Strength Zirconia">High Strength Zirconia (Stain &amp; Glaze Posterior Only)</option>
+                    <option value="Milled Emax">Milled Emax</option>
+                    <option value="Pressed Emax">Pressed Emax</option>
+                    <option value="Gold">Gold</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cbFinish">Surface Finish</label>
+                  <select id="cbFinish" class="select-control">
+                    <option value="Standard Porcelain Layering">Standard Porcelain Layering</option>
+                    <option value="High Aesthetic Porcelain Layering">High Aesthetic Porcelain Layering</option>
+                    <option value="Stain and Glaze">Stain and Glaze</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="implantAddonBox" class="grid-3" hidden style="padding-top:8px; border-top:1px solid var(--border);">
+                <div class="field">
+                  <label for="cbImpBrand">Implant Brand</label>
+                  <input id="cbImpBrand" class="input-control" type="text" placeholder="e.g. Straumann / Nobel">
+                </div>
+                <div class="field">
+                  <label for="cbImpPlatform">Implant Platform</label>
+                  <input id="cbImpPlatform" class="input-control" type="text" placeholder="e.g. BLX RB / RP 4.3">
+                </div>
+                <div class="field">
+                  <label for="cbImpRetention">Retention &amp; Abutment</label>
+                  <select id="cbImpRetention" class="select-control">
+                    <option value="Screw-Retained | Standard Ti-base (Compatible)">Screw-Retained | Standard Ti-base</option>
+                    <option value="Screw-Retained | Customised Titanium (Branded)">Screw-Retained | Customised Titanium</option>
+                    <option value="Cement-Retained | Multi-Unit Abutment">Cement-Retained | Multi-Unit Abutment</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-top:16px;">
+              <div class="sec-head">
+                <h2>4. 3-Zone Shade Map, Contacts &amp; Scanner Routing</h2>
+                <span class="sec-meta">Links digital scan portal directly to bench ticket</span>
+              </div>
+              <div class="shade-panel">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+                  <svg width="104" height="120" viewBox="0 0 104 120" role="img" aria-label="3-zone anterior shade guide diagram">
+                    <defs>
+                      <linearGradient id="toothGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#D9C59A" />
+                        <stop offset="52%" stop-color="#ECE3C8" />
+                        <stop offset="100%" stop-color="#F7F5EE" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M22,22 C22,8 82,8 82,22 L84,82 C84,104 70,112 52,112 C34,112 20,104 20,82 Z" fill="url(#toothGrad)" stroke="#475569" stroke-width="2" />
+                    <line x1="21" y1="45" x2="83" y2="45" stroke="#64748B" stroke-dasharray="3,3" />
+                    <line x1="21" y1="78" x2="83" y2="78" stroke="#64748B" stroke-dasharray="3,3" />
+                    <text id="svgCervical" x="52" y="33" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">A3</text>
+                    <text id="svgBody" x="52" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#111827">A2</text>
+                    <text id="svgIncisal" x="52" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#111827">A1</text>
+                  </svg>
+                  <span class="field-hint mono" id="svgStumpLabel">Stump: ND2</span>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="cbShadeGuide">Shade Guide Used</label>
+                    <select id="cbShadeGuide" class="select-control">
+                      <option value="VITA Classical">VITA Classical</option>
+                      <option value="VITA 3D-Master">VITA 3D-Master</option>
+                      <option value="Ivoclar Bleach">Ivoclar Bleach</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cbShadeCervical">Cervical Third</label>
+                    <select id="cbShadeCervical" class="select-control">
+                      <option value="A1">A1</option><option value="A2">A2</option><option value="A3" selected>A3</option><option value="A3.5">A3.5</option><option value="B2">B2</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cbShadeBody">Body Third</label>
+                    <select id="cbShadeBody" class="select-control">
+                      <option value="BL2">BL2</option><option value="A1">A1</option><option value="A2" selected>A2</option><option value="A3">A3</option><option value="B1">B1</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cbShadeIncisal">Incisal Third</label>
+                    <select id="cbShadeIncisal" class="select-control">
+                      <option value="BL2">BL2</option><option value="A1" selected>A1</option><option value="A2">A2</option><option value="T1 Translucent">T1 Translucent</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cbStumpShade">Stump Shade</label>
+                    <select id="cbStumpShade" class="select-control">
+                      <option value="ND1">ND1</option><option value="ND2" selected>ND2</option><option value="ND3">ND3</option><option value="ND5">ND5</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="cbScanner">Scan / Impression Channel</label>
+                    <select id="cbScanner" class="select-control">
+                      <option value="Dentsply Sirona Connect">Dentsply Sirona Connect</option>
+                      <option value="3Shape Communicate">3Shape Communicate</option>
+                      <option value="iTero">iTero</option>
+                      <option value="Medit Link">Medit Link</option>
+                      <option value="Direct STL Upload">Direct STL Upload</option>
+                      <option value="Physical Impression (Courier)">Physical Impression (Courier)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="cbEmbrasure">Embrasure</label>
+                  <select id="cbEmbrasure" class="select-control">
+                    <option value="Open">Open</option><option value="Closed">Closed</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cbProximal">Proximal Contacts</label>
+                  <select id="cbProximal" class="select-control">
+                    <option value="Normal">Normal</option><option value="Wide">Wide</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cbOcclusal">Occlusal Contacts &amp; Pontic</label>
+                  <select id="cbOcclusal" class="select-control">
+                    <option value="Light | Modified Ridge Lap">Light | Modified Ridge Lap</option>
+                    <option value="Heavy | Modified Ridge Lap">Heavy | Modified Ridge Lap</option>
+                    <option value="Open | Ovate Pontic">Open | Ovate Pontic</option>
+                    <option value="Light | Sanitary Pontic">Light | Sanitary Pontic</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="cbNotes">Additional Bench Instructions</label>
+                <textarea id="cbNotes" class="textarea-control" placeholder="Margin notes, characterisation request, or bite registration details..."></textarea>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn" id="cbResetBtn">Clear Form</button>
+                <button type="submit" class="btn btn-primary" id="cbSubmitBtn">Route Crown &amp; Bridge Rx to Queue</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- VIEW 3: SURGICAL GUIDE & FULL-ARCH AOX INTAKE -->
+        <section id="view-implant-rx" class="view" hidden aria-label="Surgical Guide and Full-Arch AOX Intake Form">
+          <div id="impValidationAlert" class="banner banner-danger" role="alert" hidden></div>
+          <div id="impSlaAlert" class="banner banner-gold" role="status" hidden></div>
+
+          <form id="impForm" novalidate>
+            <div class="form-section">
+              <div class="sec-head">
+                <h2>1. Case Scope &amp; QLD Surgical Timeline</h2>
+                <span class="sec-meta">Routes to implants@premiumdentallab.com.au | 10d Guide / 15d Full-Arch AOX</span>
+              </div>
+
+              <div class="grid-2" role="group" aria-label="Surgical guide case scope">
+                <button type="button" class="chip-btn" data-imp-scope="Surgical Guide" aria-pressed="false">
+                  <span>Single / Partial Surgical Guide</span>
+                  <span class="badge badge-neutral">10 working days</span>
+                </button>
+                <button type="button" class="chip-btn" data-imp-scope="Full-Arch AOX" aria-pressed="true">
+                  <span>Full-Arch AOX Surgical Guide</span>
+                  <span class="badge badge-gold">3 weeks (15 days)</span>
+                </button>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="impDentist">Clinician Name *</label>
+                  <input id="impDentist" class="input-control" type="text" value="Dr Christy Chu" required>
+                </div>
+                <div class="field">
+                  <label for="impPractice">Practice Name *</label>
+                  <input id="impPractice" class="input-control" type="text" value="Brisbane Implant Studio" required>
+                </div>
+                <div class="field">
+                  <label for="impApproval">Plan Approval (Email or WhatsApp) *</label>
+                  <input id="impApproval" class="input-control" type="text" value="dr.chu@brisbaneimplant.com.au">
+                </div>
+                <div class="field">
+                  <label for="impPatient">Patient ID (with consent) *</label>
+                  <input id="impPatient" class="input-control mono" type="text" placeholder="e.g. AOX-2026-41">
+                </div>
+                <div class="field">
+                  <label for="impSubmitDate">Submission Date</label>
+                  <input id="impSubmitDate" class="input-control mono" type="date">
+                </div>
+                <div class="field">
+                  <label for="impSurgeryDate">Scheduled Surgery Date</label>
+                  <input id="impSurgeryDate" class="input-control mono" type="date">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-top:16px;">
+              <div class="sec-head">
+                <h2>2. Arch, Implant System &amp; Final AOX Prosthesis</h2>
+                <span class="sec-meta">Replaces Jun 2024 Surgical Guide &amp; AOX PDFs</span>
+              </div>
+
+              <div class="grid-3">
+                <div class="field">
+                  <label for="impTreatingArch">Treating Arch</label>
+                  <select id="impTreatingArch" class="select-control">
+                    <option value="Upper">Upper Arch</option>
+                    <option value="Lower">Lower Arch</option>
+                    <option value="Dual Arch">Dual Arch (Upper + Lower)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="impArchCond">Condition of Treating Arch</label>
+                  <select id="impArchCond" class="select-control">
+                    <option value="Hopeless">Hopeless (Immediate)</option>
+                    <option value="Edentulous">Edentulous</option>
+                    <option value="Dentate">Dentate</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="impGuideType">Surgical Guide Type</label>
+                  <select id="impGuideType" class="select-control">
+                    <option value="Stackable">Stackable (Full-Arch)</option>
+                    <option value="Dual Arch Scan Tissue Guide">Dual Arch Tissue Guide</option>
+                    <option value="Bone Borne Guide">Bone Borne Guide</option>
+                    <option value="Tooth Borne Fully Guided">Tooth Borne Fully Guided</option>
+                    <option value="Pilot Guide Only">Pilot Guide Only</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="impBrandSeries">Implant Brand &amp; Series *</label>
+                  <input id="impBrandSeries" class="input-control" type="text" value="Straumann BLX / MUA" required>
+                </div>
+                <div class="field">
+                  <label for="impFinalProsth">Final Prosthesis (FP1 / FP3)</label>
+                  <select id="impFinalProsth" class="select-control">
+                    <option value="FP3 | Ti Bar + Zirconia Bridge">FP3 | Ti Bar + Zirconia Bridge</option>
+                    <option value="FP1 | Full Zirconia + Ti-Bases">FP1 | Full Zirconia + Ti-Bases</option>
+                    <option value="FP3 | Full Zirconia to MUA">FP3 | Full Zirconia to MUA</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="impProv">Provisional Restoration</label>
+                  <select id="impProv" class="select-control">
+                    <option value="Yes, in guide (Shade A1)">Yes, in guide (Shade A1)</option>
+                    <option value="Yes, in guide (Shade A2)">Yes, in guide (Shade A2)</option>
+                    <option value="No provisional needed">No provisional needed</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section" style="margin-top:16px;">
+              <div class="sec-head">
+                <h2>3. Mandatory 4-Asset Upload Checklist &amp; QLD Consent</h2>
+                <span class="sec-meta mono" id="impAssetSummary">4 of 4 clinical assets confirmed</span>
+              </div>
+
+              <div class="chip-grid" id="impUploadChips" role="group" aria-label="Surgical asset upload checklist"></div>
+
+              <button type="button" class="consent-btn" id="impConsentBtn" role="checkbox" aria-checked="false">
+                <span class="check-box-vis" aria-hidden="true"></span>
+                <span><strong>Queensland Clinical Obligation &amp; Approval Consent *:</strong> I confirm I retain sole clinical responsibility for approving the virtual surgical plan prior to milling and agree to Premium Dental Lab Account Terms governed by the laws of Queensland.</span>
+              </button>
+
+              <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary" id="impSubmitBtn">Route Implant Case to Queue</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <aside class="inspector" aria-label="Live Lab Ticket Inspector">
+      <div class="insp-head">
+        <div class="insp-kicker">Live Lab Ticket Inspector</div>
+        <div class="insp-id" id="inspId">PDL-CB-2026-204</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <span class="badge badge-neutral" id="inspDept">cases@premiumdentallab.com.au</span>
+          <span class="badge badge-ok" id="inspSla">On Track</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="insp-block-title">Production Stage: <span id="inspStageName" style="color:var(--ink);">CAD Design</span></div>
+        <div class="stage-track" id="inspStageTrack" aria-label="5-step production stage progress"></div>
+      </div>
+
+      <div id="inspGuardrail" class="banner banner-gold" hidden></div>
+
+      <div class="kv-list" id="inspKv"></div>
+
+      <div>
+        <div class="insp-block-title">FDI Sites / Arch Scope</div>
+        <div class="pill-row" id="inspTeeth"></div>
+      </div>
+
+      <div>
+        <div class="insp-block-title">LMS / Scanner Webhook Payload</div>
+        <pre class="json-pre" id="inspJson"></pre>
+      </div>
+
+      <div class="insp-actions">
+        <button type="button" class="btn btn-primary" id="advanceStageBtn">Advance Production Stage</button>
+        <button type="button" class="btn" id="copyJsonBtn">Copy Lab JSON Payload</button>
+      </div>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+
+      var STAGES = ['Scan Received', 'CAD Design', 'Milling / Layering', 'QC Check', 'Ready for Dispatch'];
+      var ANTERIOR_FDI = new Set(['13','12','11','21','22','23','33','32','31','41','42','43']);
+      var UPPER_LEFT = ['18','17','16','15','14','13','12','11'];
+      var UPPER_RIGHT = ['21','22','23','24','25','26','27','28'];
+      var LOWER_LEFT = ['48','47','46','45','44','43','42','41'];
+      var LOWER_RIGHT = ['31','32','33','34','35','36','37','38'];
+
+      var RESTORATION_OPTIONS = [
+        'Crown', 'Veneers', 'Bridge', 'Inlay/Onlay',
+        'Maryland Bridge', 'Implant Crown', 'PMMA Temporary Crown', 'Occlusal Splint (KeySplint)',
+        'Digital Wax-up', 'Retainer (Essex)', 'Printed Study Models', 'Digital Design Service'
+      ];
+
+      var UPLOAD_ASSETS = ['CBCT DICOM', 'Intra Oral Scan', 'Maximum Smile Photo', 'Bite Photos (Frontal/LHS/RHS)'];
+
+      function addBusinessDays(isoDate, days) {
+        var d = isoDate ? new Date(isoDate + 'T00:00:00') : new Date();
+        var added = 0;
+        while (added < days) {
+          d.setDate(d.getDate() + 1);
+          var dow = d.getDay();
+          if (dow !== 0 && dow !== 6) added++;
+        }
+        return d.toISOString().slice(0, 10);
+      }
+
+      function countBusinessDays(startIso, endIso) {
+        if (!startIso || !endIso) return 10;
+        var s = new Date(startIso + 'T00:00:00');
+        var e = new Date(endIso + 'T00:00:00');
+        if (e <= s) return 0;
+        var count = 0;
+        var cur = new Date(s.getTime());
+        while (cur < e) {
+          cur.setDate(cur.getDate() + 1);
+          var dow = cur.getDay();
+          if (dow !== 0 && dow !== 6) count++;
+        }
+        return count;
+      }
+
+      var TODAY = new Date().toISOString().slice(0, 10);
+
+      var cases = [
+        {
+          id: 'PDL-CB-2026-204',
+          dept: 'cases@premiumdentallab.com.au',
+          scopeKey: 'cb',
+          dentist: 'Dr Rand Hawa',
+          practice: 'Ripley Dental Surgery (Sample)',
+          patientId: 'PT-4419',
+          title: 'Crown (11, 21) | Multilayer Zirconia',
+          material: 'Multilayer Zirconia (High Translucency)',
+          finish: 'High Aesthetic Porcelain Layering',
+          teeth: ['11', '21'],
+          shade: 'VITA Classical | C:A3 / B:A2 / I:A1 (Stump ND2)',
+          scanner: 'Dentsply Sirona Connect',
+          dueDate: addBusinessDays(TODAY, 12),
+          workingDays: 12,
+          rush: false,
+          guardrailNote: '',
+          stageIdx: 1,
+          assets: ['Digital Scan Linked', 'Pre-op Shade Photo']
+        },
+        {
+          id: 'PDL-IMP-2026-118',
+          dept: 'implants@premiumdentallab.com.au',
+          scopeKey: 'implant',
+          dentist: 'Dr Christy Chu',
+          practice: 'Brisbane Implant Studio (Sample)',
+          patientId: 'AOX-809',
+          title: 'Full-Arch AOX Stackable Guide | FP3 Zirconia',
+          material: 'Titanium Bar with Zirconia Bridge',
+          finish: 'Provisional Integrated (Shade A1)',
+          teeth: ['Upper Arch (6 Implants)'],
+          shade: 'VITA Classical | Body A1 / Gingival FP3',
+          scanner: '3Shape Communicate + CBCT',
+          dueDate: addBusinessDays(TODAY, 16),
+          workingDays: 16,
+          rush: false,
+          guardrailNote: '3-week QLD Full-Arch SLA confirmed | 4/4 CBCT & Smile Photos verified',
+          stageIdx: 2,
+          assets: ['CBCT DICOM', 'Intra Oral Scan', 'Maximum Smile Photo', 'Bite Photos (Frontal/LHS/RHS)']
+        },
+        {
+          id: 'PDL-CB-2026-203',
+          dept: 'cases@premiumdentallab.com.au',
+          scopeKey: 'cb',
+          dentist: 'Dr Whitnie Lam',
+          practice: 'Ipswich Family Dental (Sample)',
+          patientId: 'PT-7102',
+          title: 'Implant Crown (36, 46) | High Strength Zirconia',
+          material: 'High Strength Zirconia',
+          finish: 'Stain and Glaze',
+          teeth: ['36', '46'],
+          shade: 'VITA Classical | C:A3 / B:A3 / I:A2',
+          scanner: 'iTero',
+          dueDate: addBusinessDays(TODAY, 6),
+          workingDays: 6,
+          rush: true,
+          guardrailNote: 'Rush request (6 working days < 10d SLA): Confirm slot via (07) 3505 3980',
+          stageIdx: 0,
+          assets: ['iTero STL Scan', 'Straumann BLX Ti-Base']
+        },
+        {
+          id: 'PDL-CB-2026-202',
+          dept: 'cases@premiumdentallab.com.au',
+          scopeKey: 'cb',
+          dentist: 'Dr Mark Nguyen',
+          practice: 'Springfield Smile Clinic (Sample)',
+          patientId: 'PT-5291',
+          title: 'Anterior Veneers (12-22) | Pressed Emax',
+          material: 'Pressed Emax',
+          finish: 'High Aesthetic Porcelain Layering',
+          teeth: ['12', '11', '21', '22'],
+          shade: 'Bleach | BL2 / Stump ND1',
+          scanner: 'Medit Link',
+          dueDate: addBusinessDays(TODAY, 11),
+          workingDays: 11,
+          rush: false,
+          guardrailNote: '',
+          stageIdx: 3,
+          assets: ['Medit STL', 'DSD Pre-op Photos']
+        },
+        {
+          id: 'PDL-IMP-2026-117',
+          dept: 'implants@premiumdentallab.com.au',
+          scopeKey: 'implant',
+          dentist: 'Dr Priya Patel',
+          practice: 'Toowong Periodontics (Sample)',
+          patientId: 'SG-304',
+          title: 'Tooth-Borne Fully Guided Kit (14, 15)',
+          material: 'Straumann BLX Drill Kit',
+          finish: 'Fully Guided Sleeve Ready',
+          teeth: ['14', '15'],
+          shade: 'Surgical Resin (Autoclavable)',
+          scanner: 'Direct STL Upload',
+          dueDate: addBusinessDays(TODAY, 8),
+          workingDays: 8,
+          rush: true,
+          guardrailNote: 'Surgery under 10 working days: Plan approval expedited via WhatsApp',
+          stageIdx: 2,
+          assets: ['CBCT DICOM', 'Intra Oral Scan', 'Bite Photos']
+        },
+        {
+          id: 'PDL-CB-2026-201',
+          dept: 'cases@premiumdentallab.com.au',
+          scopeKey: 'cb',
+          dentist: 'Dr Luke Henderson',
+          practice: 'Southbank Dental Group (Sample)',
+          patientId: 'PT-6615',
+          title: 'Occlusal Splint (KeySplint) | Upper Arch',
+          material: '3D Printed KeySplint Hard',
+          finish: 'Polished Clear',
+          teeth: ['17','16','15','14','13','12','11','21','22','23','24','25','26','27'],
+          shade: 'Clear Appliance',
+          scanner: 'Dentsply Sirona Connect',
+          dueDate: addBusinessDays(TODAY, 10),
+          workingDays: 10,
+          rush: false,
+          guardrailNote: '',
+          stageIdx: 4,
+          assets: ['Sirona Primescan STL', 'Bite Registration']
+        }
+      ];
+
+      var state = {
+        view: 'ops',
+        filter: 'all',
+        search: '',
+        selectedId: cases[0].id,
+        cbStatus: 'New Case',
+        cbSelectedTeeth: new Set(['14']),
+        cbRestorations: new Set(['Crown']),
+        impScope: 'Full-Arch AOX',
+        impAssets: new Set(UPLOAD_ASSETS),
+        impConsent: false
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function showStatus(msg, type) {
+        var el = $('globalStatusBanner');
+        el.textContent = msg;
+        el.className = 'banner ' + (type === 'danger' ? 'banner-danger' : type === 'gold' ? 'banner-gold' : 'banner-ok');
+        el.hidden = false;
+      }
+
+      function switchView(nextView) {
+        if (!['ops', 'cb-rx', 'implant-rx'].includes(nextView)) nextView = 'ops';
+        state.view = nextView;
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#' + nextView);
+        }
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          if (btn.dataset.view === nextView) {
+            btn.setAttribute('aria-current', 'page');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+        document.querySelectorAll('.view').forEach(function (sec) {
+          sec.hidden = (sec.id !== 'view-' + nextView);
+        });
+        var titles = {
+          'ops': ['Lab Case Queue', 'Replaces static Oct 2025 Crown & Bridge and Jun 2024 Surgical/AOX PDFs with live clinical routing.'],
+          'cb-rx': ['Crown & Bridge Digital Rx', 'Replaces Lab-Prescription-Form.pdf (Oct 2025) with Australian FDI selection, anterior Zirconia guardrails, and 10d QLD SLA checks.'],
+          'implant-rx': ['Surgical Guide & Full-Arch AOX', 'Replaces Surgical-guide-prescription-form-2024.pdf & aox-lab-prescription-form.pdf with 4-asset verification and QLD consent.']
+        };
+        $('pageTitle').textContent = titles[nextView][0];
+        $('pageSub').textContent = titles[nextView][1];
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getFilteredCases() {
+        var q = state.search.trim().toLowerCase();
+        return cases.filter(function (c) {
+          if (state.filter === 'cb' && c.scopeKey !== 'cb') return false;
+          if (state.filter === 'implant' && c.scopeKey !== 'implant') return false;
+          if (state.filter === 'rush' && !c.rush) return false;
+          if (!q) return true;
+          var blob = [c.id, c.dentist, c.practice, c.patientId, c.title, c.scanner, c.material, c.dept].join(' ').toLowerCase();
+          return blob.indexOf(q) !== -1;
+        });
+      }
+
+      function renderQueue() {
+        var list = getFilteredCases();
+        $('queueCountTag').textContent = String(cases.length);
+        $('visibleCount').textContent = String(list.length);
+        var container = $('queueList');
+        container.innerHTML = '';
+        if (list.length === 0) {
+          $('queueEmpty').hidden = false;
+          return;
+        }
+        $('queueEmpty').hidden = true;
+        list.forEach(function (c) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'row-btn';
+          btn.setAttribute('role', 'option');
+          btn.setAttribute('aria-selected', c.id === state.selectedId ? 'true' : 'false');
+
+          var c1 = document.createElement('div');
+          c1.innerHTML = '<div class="row-rx">' + escapeHtml(c.id) + '</div><div class="row-sub mono">' + escapeHtml(c.patientId) + ' | Due ' + escapeHtml(c.dueDate) + '</div>';
+
+          var c2 = document.createElement('div');
+          c2.innerHTML = '<div class="row-title">' + escapeHtml(c.title) + '</div><div class="row-sub">' + escapeHtml(c.dentist) + ' | ' + escapeHtml(c.practice) + '</div>';
+
+          var c3 = document.createElement('div');
+          c3.innerHTML = '<div class="row-sub" style="color:var(--ink);font-weight:600;">' + escapeHtml(c.scanner) + '</div><div class="row-sub">' + escapeHtml(c.dept.split('@')[0] + '@') + '</div>';
+
+          var c4 = document.createElement('div');
+          c4.style.display = 'flex';
+          c4.style.flexDirection = 'column';
+          c4.style.alignItems = 'flex-end';
+          c4.style.gap = '4px';
+          var slaClass = c.rush ? 'badge-warn' : 'badge-ok';
+          var slaText = c.rush ? 'Rush (' + c.workingDays + 'd)' : 'SLA OK (' + c.workingDays + 'd)';
+          c4.innerHTML = '<span class="badge ' + slaClass + '">' + slaText + '</span><span class="badge badge-neutral">' + escapeHtml(STAGES[c.stageIdx]) + '</span>';
+
+          btn.appendChild(c1);
+          btn.appendChild(c2);
+          btn.appendChild(c3);
+          btn.appendChild(c4);
+          btn.addEventListener('click', function () {
+            state.selectedId = c.id;
+            renderQueue();
+            renderInspector();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function renderInspector() {
+        var c = cases.find(function (item) { return item.id === state.selectedId; }) || cases[0];
+        if (!c) return;
+        $('inspId').textContent = c.id;
+        $('inspDept').textContent = c.dept;
+        $('inspSla').textContent = c.rush ? 'Rush Approval Needed (' + c.workingDays + 'd)' : 'On Track (' + c.workingDays + ' working days)';
+        $('inspSla').className = 'badge ' + (c.rush ? 'badge-warn' : 'badge-ok');
+        $('inspStageName').textContent = STAGES[c.stageIdx];
+
+        var track = $('inspStageTrack');
+        track.innerHTML = '';
+        for (var i = 0; i < STAGES.length; i++) {
+          var pip = document.createElement('div');
+          pip.className = 'stage-pip' + (i < c.stageIdx ? ' done' : (i === c.stageIdx ? ' curr' : ''));
+          pip.title = STAGES[i];
+          track.appendChild(pip);
+        }
+
+        var g = $('inspGuardrail');
+        if (c.guardrailNote) {
+          g.textContent = c.guardrailNote;
+          g.className = 'banner ' + (c.rush ? 'banner-danger' : 'banner-gold');
+          g.hidden = false;
+        } else {
+          g.hidden = true;
+        }
+
+        var kv = $('inspKv');
+        var pairs = [
+          ['Clinician', c.dentist],
+          ['Practice', c.practice],
+          ['Patient ID', c.patientId],
+          ['Scanner Portal', c.scanner],
+          ['Material', c.material],
+          ['Finish / Spec', c.finish],
+          ['Shade Map', c.shade],
+          ['Work Required', c.dueDate]
+        ];
+        kv.innerHTML = pairs.map(function (p) {
+          return '<div class="kv-item"><span class="kv-key">' + escapeHtml(p[0]) + '</span><span class="kv-val">' + escapeHtml(p[1]) + '</span></div>';
+        }).join('');
+
+        var teethEl = $('inspTeeth');
+        teethEl.innerHTML = c.teeth.map(function (t) {
+          return '<span class="badge badge-gold mono">' + escapeHtml(t) + '</span>';
+        }).join('') + c.assets.map(function (a) {
+          return '<span class="badge badge-info">' + escapeHtml(a) + '</span>';
+        }).join('');
+
+        var payload = {
+          rx_id: c.id,
+          route_to: c.dept,
+          clinician: c.dentist,
+          practice: c.practice,
+          patient_id: c.patientId,
+          fdi_sites: c.teeth,
+          material: c.material,
+          finish: c.finish,
+          scanner_portal: c.scanner,
+          stage: STAGES[c.stageIdx],
+          due_date: c.dueDate,
+          rush_flag: c.rush
+        };
+        $('inspJson').textContent = JSON.stringify(payload, null, 2);
+
+        $('advanceStageBtn').disabled = c.stageIdx >= STAGES.length - 1;
+        $('advanceStageBtn').textContent = c.stageIdx >= STAGES.length - 1 ? 'Completed (Ready for Dispatch)' : 'Advance to ' + STAGES[c.stageIdx + 1];
+      }
+
+      function renderFdiChart() {
+        function buildRow(containerId, leftArr, rightArr) {
+          var row = $(containerId);
+          row.innerHTML = '';
+          function addBtn(code) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'fdi-btn';
+            var isSel = state.cbSelectedTeeth.has(code);
+            b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            var zone = ANTERIOR_FDI.has(code) ? 'ANT' : 'POST';
+            b.innerHTML = '<span>' + code + '</span><span class="zone-mark">' + zone + '</span>';
+            b.addEventListener('click', function () {
+              if (state.cbSelectedTeeth.has(code)) {
+                state.cbSelectedTeeth.delete(code);
+              } else {
+                state.cbSelectedTeeth.add(code);
+              }
+              renderFdiChart();
+              validateCbClinicalRules();
+            });
+            row.appendChild(b);
+          }
+          leftArr.forEach(addBtn);
+          var mid = document.createElement('div');
+          mid.className = 'fdi-midline';
+          mid.setAttribute('aria-hidden', 'true');
+          row.appendChild(mid);
+          rightArr.forEach(addBtn);
+        }
+        buildRow('fdiUpperRow', UPPER_LEFT, UPPER_RIGHT);
+        buildRow('fdiLowerRow', LOWER_LEFT, LOWER_RIGHT);
+
+        var sorted = Array.from(state.cbSelectedTeeth).sort();
+        var hasAnt = sorted.some(function (t) { return ANTERIOR_FDI.has(t); });
+        if (sorted.length === 0) {
+          $('fdiSelectionSummary').textContent = 'No teeth selected yet (select at least 1 FDI tooth)';
+        } else {
+          $('fdiSelectionSummary').textContent = 'Selected FDI: ' + sorted.join(', ') + (hasAnt ? ' (Includes Anterior)' : ' (Posterior Only)');
+        }
+      }
+
+      function renderRestorationChips() {
+        var box = $('restorationChips');
+        box.innerHTML = '';
+        RESTORATION_OPTIONS.forEach(function (opt) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip-btn';
+          var active = state.cbRestorations.has(opt);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.innerHTML = '<span>' + escapeHtml(opt) + '</span><span>' + (active ? 'Selected' : '') + '</span>';
+          b.addEventListener('click', function () {
+            if (state.cbRestorations.has(opt)) {
+              state.cbRestorations.delete(opt);
+            } else {
+              state.cbRestorations.add(opt);
+            }
+            renderRestorationChips();
+            $('implantAddonBox').hidden = !state.cbRestorations.has('Implant Crown');
+          });
+          box.appendChild(b);
+        });
+        $('implantAddonBox').hidden = !state.cbRestorations.has('Implant Crown');
+      }
+
+      function validateCbClinicalRules() {
+        var hasAnt = Array.from(state.cbSelectedTeeth).some(function (t) { return ANTERIOR_FDI.has(t); });
+        var mat = $('cbMaterial').value;
+        var finishEl = $('cbFinish');
+        var guard = $('zirconiaGuardrail');
+
+        if (mat === 'High Strength Zirconia') {
+          finishEl.value = 'Stain and Glaze';
+          Array.from(finishEl.options).forEach(function (opt) {
+            opt.disabled = (opt.value !== 'Stain and Glaze');
+          });
+          guard.hidden = !hasAnt;
+        } else {
+          Array.from(finishEl.options).forEach(function (opt) { opt.disabled = false; });
+          guard.hidden = true;
+        }
+
+        var wd = countBusinessDays($('cbSentDate').value, $('cbDueDate').value);
+        var slaBox = $('cbSlaAlert');
+        if (wd < 10) {
+          slaBox.textContent = 'Rush Case Alert: Required date gives ' + wd + ' working day(s) in-lab (standard Crown & Bridge turnaround is 10 working days). Call (07) 3505 3980 before shipping scans.';
+          slaBox.hidden = false;
+        } else {
+          slaBox.hidden = true;
+        }
+        return { hasAnt: hasAnt, workingDays: wd };
+      }
+
+      function updateShadeSvg() {
+        $('svgCervical').textContent = $('cbShadeCervical').value;
+        $('svgBody').textContent = $('cbShadeBody').value;
+        $('svgIncisal').textContent = $('cbShadeIncisal').value.split(' ')[0];
+        $('svgStumpLabel').textContent = 'Stump: ' + $('cbStumpShade').value;
+      }
+
+      function validateImpSla() {
+        var reqDays = state.impScope === 'Full-Arch AOX' ? 15 : 10;
+        var wd = countBusinessDays($('impSubmitDate').value, $('impSurgeryDate').value);
+        var alertEl = $('impSlaAlert');
+        if (wd < reqDays) {
+          alertEl.textContent = 'Surgical SLA Alert: ' + state.impScope + ' requires ' + reqDays + ' working days (' + wd + ' selected). Contact implants@premiumdentallab.com.au or call (07) 3505 3980 to confirm planning slot.';
+          alertEl.hidden = false;
+        } else {
+          alertEl.hidden = true;
+        }
+        return { reqDays: reqDays, workingDays: wd };
+      }
+
+      function renderImpChips() {
+        var box = $('impUploadChips');
+        box.innerHTML = '';
+        UPLOAD_ASSETS.forEach(function (asset) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip-btn';
+          var on = state.impAssets.has(asset);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.innerHTML = '<span>' + escapeHtml(asset) + '</span><span>' + (on ? 'Ready' : 'Pending') + '</span>';
+          b.addEventListener('click', function () {
+            if (state.impAssets.has(asset)) {
+              state.impAssets.delete(asset);
+            } else {
+              state.impAssets.add(asset);
+            }
+            renderImpChips();
+          });
+          box.appendChild(b);
+        });
+        $('impAssetSummary').textContent = state.impAssets.size + ' of 4 clinical assets confirmed';
+      }
+
+      function bindEvents() {
+        document.querySelectorAll('.nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () { switchView(btn.dataset.view); });
+        });
+
+        $('quickNewCbBtn').addEventListener('click', function () { switchView('cb-rx'); });
+
+        $('queueSearch').addEventListener('input', function (e) {
+          state.search = e.target.value;
+          renderQueue();
+        });
+
+        function resetQueueFilters() {
+          state.search = '';
+          state.filter = 'all';
+          $('queueSearch').value = '';
+          document.querySelectorAll('.filter-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', b.dataset.filter === 'all' ? 'true' : 'false');
+          });
+          renderQueue();
+        }
+        $('clearSearchBtn').addEventListener('click', resetQueueFilters);
+        $('emptyResetBtn').addEventListener('click', resetQueueFilters);
+
+        document.querySelectorAll('.filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.filter = btn.dataset.filter;
+            document.querySelectorAll('.filter-btn').forEach(function (b) {
+              b.setAttribute('aria-pressed', b.dataset.filter === state.filter ? 'true' : 'false');
+            });
+            renderQueue();
+          });
+        });
+
+        $('advanceStageBtn').addEventListener('click', function () {
+          var c = cases.find(function (item) { return item.id === state.selectedId; });
+          if (!c || c.stageIdx >= STAGES.length - 1) return;
+          c.stageIdx += 1;
+          renderQueue();
+          renderInspector();
+          showStatus(c.id + ' moved to stage: ' + STAGES[c.stageIdx], 'ok');
+        });
+
+        $('copyJsonBtn').addEventListener('click', function () {
+          var txt = $('inspJson').textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).catch(function () {});
+          }
+          $('copyJsonBtn').textContent = 'Copied Lab JSON Payload';
+          showStatus('Copied structured Lab JSON payload for ' + state.selectedId, 'ok');
+          setTimeout(function () {
+            $('copyJsonBtn').textContent = 'Copy Lab JSON Payload';
+          }, 1800);
+        });
+
+        $('exportCsvBtn').addEventListener('click', function () {
+          var headers = ['Rx_ID', 'Department', 'Dentist', 'Practice', 'Patient_ID', 'Title', 'Material', 'Scanner', 'Due_Date', 'Stage', 'Rush'];
+          var rows = [headers.join(',')].concat(cases.map(function (c) {
+            return [c.id, c.dept, c.dentist, c.practice, c.patientId, c.title, c.material, c.scanner, c.dueDate, STAGES[c.stageIdx], String(c.rush)].map(function (v) {
+              return '"' + String(v).replace(/"/g, '""') + '"';
+            }).join(',');
+          }));
+          var blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'pdl_lab_case_queue.csv';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showStatus('Exported ' + cases.length + ' lab cases to pdl_lab_case_queue.csv', 'ok');
+        });
+
+        document.querySelectorAll('[data-cb-status]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.cbStatus = btn.dataset.cbStatus;
+            document.querySelectorAll('[data-cb-status]').forEach(function (b) {
+              b.setAttribute('aria-pressed', b.dataset.cbStatus === state.cbStatus ? 'true' : 'false');
+            });
+          });
+        });
+
+        ['cbMaterial', 'cbSentDate', 'cbDueDate'].forEach(function (id) {
+          $(id).addEventListener('change', validateCbClinicalRules);
+        });
+
+        ['cbShadeCervical', 'cbShadeBody', 'cbShadeIncisal', 'cbStumpShade'].forEach(function (id) {
+          $(id).addEventListener('change', updateShadeSvg);
+        });
+
+        $('cbResetBtn').addEventListener('click', function () {
+          $('cbPatient').value = '';
+          $('cbNotes').value = '';
+          state.cbSelectedTeeth = new Set(['14']);
+          state.cbRestorations = new Set(['Crown']);
+          $('cbMaterial').value = 'Multilayer Zirconia (High Translucency)';
+          $('cbValidationAlert').hidden = true;
+          renderFdiChart();
+          renderRestorationChips();
+          validateCbClinicalRules();
+        });
+
+        $('cbForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var err = $('cbValidationAlert');
+          var dentist = $('cbDentist').value.trim();
+          var practice = $('cbPractice').value.trim();
+          var patient = $('cbPatient').value.trim();
+          var sortedTeeth = Array.from(state.cbSelectedTeeth).sort();
+          var rules = validateCbClinicalRules();
+
+          var missing = [];
+          if (!dentist) missing.push('Dentist Name');
+          if (!practice) missing.push('Practice Name');
+          if (!patient) missing.push('Patient ID');
+          if (sortedTeeth.length === 0) missing.push('At least 1 FDI tooth');
+          if (state.cbRestorations.size === 0) missing.push('At least 1 Restoration Type');
+
+          if (missing.length > 0) {
+            err.textContent = 'Missing required Crown & Bridge fields: ' + missing.join(', ') + '.';
+            err.hidden = false;
+            return;
+          }
+
+          if ($('cbMaterial').value === 'High Strength Zirconia' && rules.hasAnt) {
+            err.textContent = 'Blocked per clinical rule: High Strength Zirconia cannot be submitted for anterior teeth (' + sortedTeeth.join(', ') + '). Select Multilayer Zirconia or Emax.';
+            err.hidden = false;
+            return;
+          }
+          err.hidden = true;
+
+          var newId = 'PDL-CB-2026-' + String(205 + cases.length);
+          var restSummary = Array.from(state.cbRestorations).slice(0, 2).join(' + ');
+          var isRush = rules.workingDays < 10;
+          var newCase = {
+            id: newId,
+            dept: 'cases@premiumdentallab.com.au',
+            scopeKey: 'cb',
+            dentist: dentist,
+            practice: practice,
+            patientId: patient,
+            title: restSummary + ' (' + sortedTeeth.join(', ') + ') | ' + $('cbMaterial').value.split(' (')[0],
+            material: $('cbMaterial').value,
+            finish: $('cbFinish').value,
+            teeth: sortedTeeth,
+            shade: $('cbShadeGuide').value + ' | C:' + $('cbShadeCervical').value + ' / B:' + $('cbShadeBody').value + ' / I:' + $('cbShadeIncisal').value + ' (' + $('cbStumpShade').value + ')',
+            scanner: $('cbScanner').value,
+            dueDate: $('cbDueDate').value,
+            workingDays: rules.workingDays,
+            rush: isRush,
+            guardrailNote: isRush ? 'Rush order (<10 working days): Call (07) 3505 3980 to confirm lab slot' : '',
+            stageIdx: 0,
+            assets: [$('cbScanner').value, state.cbStatus, $('cbEmbrasure').value + ' Embrasure']
+          };
+          cases.unshift(newCase);
+          state.selectedId = newId;
+          switchView('ops');
+          renderQueue();
+          renderInspector();
+          showStatus('Submitted ' + newId + ' directly to cases@premiumdentallab.com.au.', 'ok');
+        });
+
+        document.querySelectorAll('[data-imp-scope]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.impScope = btn.dataset.impScope;
+            document.querySelectorAll('[data-imp-scope]').forEach(function (b) {
+              b.setAttribute('aria-pressed', b.dataset.impScope === state.impScope ? 'true' : 'false');
+            });
+            $('impSurgeryDate').value = addBusinessDays($('impSubmitDate').value, state.impScope === 'Full-Arch AOX' ? 16 : 11);
+            validateImpSla();
+          });
+        });
+
+        ['impSubmitDate', 'impSurgeryDate'].forEach(function (id) {
+          $(id).addEventListener('change', validateImpSla);
+        });
+
+        $('impConsentBtn').addEventListener('click', function () {
+          state.impConsent = !state.impConsent;
+          $('impConsentBtn').setAttribute('aria-checked', state.impConsent ? 'true' : 'false');
+          $('impConsentBtn').querySelector('.check-box-vis').innerHTML = state.impConsent
+            ? '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            : '';
+        });
+
+        $('impForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var err = $('impValidationAlert');
+          var dentist = $('impDentist').value.trim();
+          var practice = $('impPractice').value.trim();
+          var approval = $('impApproval').value.trim();
+          var patient = $('impPatient').value.trim();
+          var brand = $('impBrandSeries').value.trim();
+
+          var missing = [];
+          if (!dentist) missing.push('Clinician Name');
+          if (!practice) missing.push('Practice Name');
+          if (!approval) missing.push('Approval Contact');
+          if (!patient) missing.push('Patient ID');
+          if (!brand) missing.push('Implant Brand & Series');
+          if (!state.impConsent) missing.push('Queensland Clinical Consent checkbox');
+
+          if (missing.length > 0) {
+            err.textContent = 'Cannot submit Surgical/AOX ticket without: ' + missing.join(', ') + '.';
+            err.hidden = false;
+            return;
+          }
+          err.hidden = true;
+
+          var sla = validateImpSla();
+          var isRush = sla.workingDays < sla.reqDays;
+          var newId = 'PDL-IMP-2026-' + String(119 + cases.length);
+          var newCase = {
+            id: newId,
+            dept: 'implants@premiumdentallab.com.au',
+            scopeKey: 'implant',
+            dentist: dentist,
+            practice: practice,
+            patientId: patient,
+            title: state.impScope + ' (' + $('impTreatingArch').value + ') | ' + $('impGuideType').value,
+            material: brand,
+            finish: $('impFinalProsth').value,
+            teeth: [$('impTreatingArch').value + ' (' + $('impArchCond').value + ')'],
+            shade: $('impProv').value,
+            scanner: 'Approval: ' + approval,
+            dueDate: $('impSurgeryDate').value,
+            workingDays: sla.workingDays,
+            rush: isRush,
+            guardrailNote: (isRush ? 'Rush surgery (<' + sla.reqDays + 'd) | ' : '') + state.impAssets.size + '/4 upload assets confirmed | QLD consent signed',
+            stageIdx: 0,
+            assets: Array.from(state.impAssets)
+          };
+          cases.unshift(newCase);
+          state.selectedId = newId;
+          switchView('ops');
+          renderQueue();
+          renderInspector();
+          showStatus('Submitted ' + newId + ' directly to implants@premiumdentallab.com.au.', 'ok');
+        });
+      }
+
+      $('cbSentDate').value = TODAY;
+      $('cbDueDate').value = addBusinessDays(TODAY, 12);
+      $('impSubmitDate').value = TODAY;
+      $('impSurgeryDate').value = addBusinessDays(TODAY, 16);
+
+      renderQueue();
+      renderInspector();
+      renderFdiChart();
+      renderRestorationChips();
+      validateCbClinicalRules();
+      updateShadeSvg();
+      renderImpChips();
+      validateImpSla();
+      var initView = new URLSearchParams(window.location.search).get('view') || window.location.hash.replace('#', '') || 'ops';
+      if (['ops', 'cb-rx', 'implant-rx'].includes(initView)) {
+        switchView(initView);
+      }
+
+      bindEvents();
+    })();
+  </script>
+</body>
+</html>
